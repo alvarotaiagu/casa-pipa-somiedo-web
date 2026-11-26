@@ -205,7 +205,7 @@
       if (!inicial) {
         var s = sitio(est.sel);
         $('vivo').textContent = 'Desde ' + D.casas[o].nombre + '.' + (s ? ' ' + s.nombre + ': ' + coma(s.desde[o].km) + ' km, ' + hm(s.desde[o].minutos) + '.' : '');
-        if (s && !visible(s)) { var f = filtrados()[0]; est.sel = null; if (f) elegir(f.id, false); else { ficha(null); } } else if (s) elegir(s.id, false, false, true);
+        if (s && !visible(s)) { var f = filtrados()[0]; est.sel = null; if (f) elegir(f.id, false); else ninguno(); } else if (s) elegir(s.id, false, false, true);
       }
     }
     function ponFiltro(f, inicial) {
@@ -217,9 +217,15 @@
         $('vivo').textContent = fl.length + ' sitios a menos de ' + FILTROS.filter(function (x) { return x.id === f; })[0].txt.toLowerCase() + ' en coche desde ' + D.casas[est.origen].nombre + '.';
         if (f === 'dia') $('vivo').textContent = 'Todos los sitios: ' + fl.length + '.';
         var s = sitio(est.sel);
-        if (!s || !visible(s)) { if (fl.length) elegir(fl[fl.length - 1].id, false); }
+        if (!s || !visible(s)) { if (fl.length) elegir(fl[fl.length - 1].id, false); else ninguno(); }
         else irA(vistaDe(s), false);
       }
+    }
+    // ningún sitio entra en el filtro: sin ficha ni carretera, y el mapa enseña las dos casas
+    function ninguno() {
+      est.sel = null; ficha(null); ruta.setAttribute('d', ''); $('sombra').setAttribute('d', ''); rutaPie.setAttribute('d', '');
+      D.sitios.forEach(function (x) { x._g.classList.remove('es-elegido'); });
+      irA(encaja(caja([[D.casas.pipa.x, D.casas.pipa.z], [D.casas.ablugo.x, D.casas.ablugo.z]], 0.5), aspecto()), false);
     }
     function maxFiltro() { return FILTROS.filter(function (x) { return x.id === est.filtro; })[0].max; }
     function filtrados() { return filtrar(D.sitios, est.origen, maxFiltro()); }
@@ -234,7 +240,7 @@
           '<span class="alr__item-tit"><b>' + esc(s.nombre) + '</b><small>' + esc(s.sub) + '</small></span>' +
           '<span class="alr__item-cif"><b>' + hm(r.minutos) + '</b><small>' + coma(r.km) + ' km</small></span>' +
           '<span class="alr__barra" aria-hidden="true"><i style="width:' + (r.minutos / maxMin * 100).toFixed(1) + '%"></i></span></button></li>';
-      }).join('');
+      }).join('') || '<li class="alr__vacio">Desde ' + esc(D.casas[est.origen].nombre) + ' no queda ninguno de estos sitios a menos de ' + FILTROS.filter(function (x) { return x.id === est.filtro; })[0].txt.toLowerCase() + ' en coche: ' + esc(D.casas[est.origen].lugar) + ' está arriba, a ' + D.entreCasas.minutos + ' min de Pola. Prueba con «Una hora».</li>';
       D.sitios.forEach(function (s) { s._g.classList.toggle('es-fuera', !visible(s)); });
       if (est.vista) rotulos();
     }

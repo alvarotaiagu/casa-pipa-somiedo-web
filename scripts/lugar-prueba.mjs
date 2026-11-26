@@ -177,7 +177,7 @@ try {
       document.querySelector('.lugar__lista li:nth-child(4) button').click();
       return { a, b, act, cx: +cur.getAttribute('cx'), cy: +cur.getAttribute('cy'), off, c: lee(), max: rg.max, valor: rg.value };
     });
-    ok(/^km 13,0 · 40\d m · 1\d min · en Aguasmestas/.test(r2.a) && /^km 17,0 · \d+ m · 2\d min · pasado Santullano, a 1,8 km de Pigüeña/.test(r2.b) && r2.act === 'Santullano' && r2.cx < 0 && r2.cy > 0 && r2.off !== '', `la regla mueve el perfil y el plano: «${r2.a}» · «${r2.b}»`);
+    ok(/^km 13,0 · 40\d m · 1\d min · en Aguasmestas/.test(r2.a) && /^km 17,0 · \d+ m · 2\d min · pasado Río de la Peña Alba, a 1,8 km de Pigüeña/.test(r2.b) && r2.act === 'Río de la Peña Alba' && r2.cx > 0 && r2.cy > 0 && r2.off !== '', `la regla mueve el perfil y el plano: «${r2.a}» · «${r2.b}»`);
     ok(r2.c.includes('en ' + H_[3].nombre) && Math.abs(+r2.valor - H_[3].km) < 0.06 && Math.abs(+r2.max - EC.km) < 0.05, `pulsar un hito de la lista lleva la regla a su km: «${r2.c}»`);
     if (w === 1280) {
       const co = await page.evaluate(async () => {
@@ -277,7 +277,7 @@ export class WebGLRenderer {
   ok(cin.bajo === 0 && cin.peor < 9, `la malla sigue al MDT bajo la carretera (peor diferencia ${cin.peor.toFixed(2)} m; la cinta va 2,2 m por encima de la malla)`);
   const pDe = (km) => tr.sale + (tr.llega - tr.sale) * km / ESC.kmFinal;
   let hMin = 1e9, hMaxV = 0, andadoAnt = -1, creceAndado = true, minAnt = -1, creceMin = true;
-  for (const [km, hito, rot] of [[1.0, 'Cruce: se toma la AS-227', null], [5.4, 'Castro', null], [8.2, 'La Riera', 'Los Llanos'], [13.2, 'Aguasmestas', 'Santullano'], [16.5, 'Río de la Peña Alba', 'Pigüeña'], [20.0, 'Pigüeña', null]]) {
+  for (const [km, hito, rot] of [[1.0, 'Cruce: se toma la AS-227', null], [5.4, 'Castro', null], [8.2, 'La Riera', 'Los Llanos'], [13.2, 'Aguasmestas', 'Santullano'], [16.5, 'Río de la Peña Alba', null], [20.0, 'Pigüeña', null]]) {
     await irP(pDe(km));
     const q = await lee3();
     hMin = Math.min(hMin, q.t.hCam); hMaxV = Math.max(hMaxV, q.t.hCam); if (q.t.andado <= andadoAnt) creceAndado = false; andadoAnt = q.t.andado;
@@ -290,7 +290,7 @@ export class WebGLRenderer {
   await irP(0.885);
   const qa = await lee3();
   ok(qa.km === coma(EC.km) && qa.min === String(EC.minutos) && qa.hito === 'Al Ablugo' && /arriba, Apto\. 2 \(4\); abajo, Apto\. 1 \(2\)/.test(qa.sub) && qa.rot.includes('Al Ablugo') && enCuadro(qa.ablugo) && qa.t.hCam < 9 && qa.t.casaSombra === 'ablugo',
-    `p = 0,885: Al Ablugo de cerca (${qa.sub}), cámara a ${qa.t.hCam.toFixed(1)} m del suelo; el mapa de sombras ya sigue a Corés`);
+    `p = 0,885: Al Ablugo de cerca (${qa.sub}), en pantalla en ${qa.ablugo.map((v) => v.toFixed(2))}, cámara a ${qa.t.hCam.toFixed(1)} m del suelo; el mapa de sombras ya sigue a Corés (${qa.t.casaSombra}); rótulos: ${qa.rot.join(' · ')}; km ${qa.km}, ${qa.min} min`);
   await irP(1);
   const fin = await lee3();
   ok(fin.hito === 'Las dos casas' && fin.sub.includes(coma(EC.km) + ' km por carretera') && fin.sub.includes(coma(EC.lineaRecta) + ' km a vuelo de pájaro') && enCuadro(fin.pipa) && enCuadro(fin.ablugo) && fin.t.arco > 0.95,

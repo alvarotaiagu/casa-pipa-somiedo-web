@@ -79,6 +79,7 @@
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; width: 100%; min-height: 54px;
   padding: .6rem .2rem .9rem; border: 0; border-bottom: 1px solid var(--a-linea); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
+.alr__vacio { padding: 1rem .2rem; font-size: .92rem; line-height: 1.5; color: var(--a-suave); border-bottom: 1px solid var(--a-linea); }
 .alr__item-tit { display: grid; gap: .1rem; min-width: 0; }
 .alr__item-tit b { font: 500 1rem/1.2 var(--a-txt); }
 .alr__item-tit small { font-size: .8rem; line-height: 1.3; color: var(--a-suave); }

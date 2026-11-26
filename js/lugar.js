@@ -342,7 +342,7 @@
     var puede3d = !sinWebgl && !sobria && !reduce;
     var motivoPlano = !puede3d ? (reduce ? 'movimiento reducido' : sobria ? 'sobria' : 'sin WebGL') : movil ? 'móvil' : ahorro ? 'ahorro de datos' : ligera ? 'ligera' : porSoftware ? 'WebGL por software' : flojo ? 'equipo flojo' : '';
     var auto3d = puede3d && !motivoPlano;
-    if (forzar3d && puede3d && !movil) auto3d = true;
+    if (forzar3d && puede3d && !movil && !ligera) auto3d = true;
     var fijada = A.deprueba !== undefined ? !!A.deprueba : (q.has('hora') || q.has('fecha'));
     var respaldo = el.innerHTML;
     var estado = { modo: 'plano', destruido: false, error3d: null, cargado: false, p: 0, pVis: 0, km: 0, calidad: 0, hito: '', tramo: 'pipa' };
@@ -553,7 +553,8 @@
       camin = deCasas(r[0]); meta = r[1];
       if (estado.destruido) return meta;
       var cotaRuta = cotaEn(camin);
-      cotaDe = function (km) { return km < 0.02 ? camin.pipa.cota : km > camin.kmTotal - 0.02 ? camin.ablugo.cota : cotaRuta(km); };
+      var kmFin = camin.ruta[camin.ruta.length - 1][3];
+      cotaDe = function (km) { return km < 0.02 ? camin.pipa.cota : km > kmFin - 0.05 ? camin.ablugo.cota : cotaRuta(km); };
       minDe = minutosEn(camin);
       $('kmDe').textContent = 'de ' + coma(camin.kmTotal); $('minDe').textContent = 'de ' + camin.minutos;
       $('resumen').textContent = 'Vuelo en 3D sobre el relieve real de Somiedo, de Casa Pipa, en lo alto de Pola, a Al Ablugo, en Corés: ' + coma(camin.kmTotal) + ' kilómetros por carretera, unos ' + camin.minutos + ' minutos en coche; ' + coma(camin.lineaRecta) + ' kilómetros en línea recta. La carretera baja el valle del Somiedo, pasa por ' +
@@ -1215,7 +1216,7 @@
         var ap = cual ? APTOS[cual] : null;
         s.innerHTML = '<span><b>' + esc(h.nombre) + '</b>' + (h.tipo === 'recta' ? '' : h.tipo === 'casa' ? '<small>' + (cual === 'pipa' ? 'Pola' : 'Corés') + ' · ' + h.cota + ' m</small><small class="lugar__rotulo-aptos">arriba, ' + esc(ap[0]) + ' · 4 &nbsp; abajo, ' + esc(ap[1]) + ' · 2</small>' : '<small>km ' + coma(h.km) + ' · ' + h.cota + ' m</small>') + '</span>';
         capaRot.appendChild(s);
-        var v = cual === 'pipa' ? casaP.localToWorld(new THREE.Vector3(0, cumP + 1.6, 0)) : cual === 'ablugo' ? casaA.localToWorld(new THREE.Vector3(0, A2 + 3.2, 0)) : new THREE.Vector3(h.x, h.y + (h.tipo === 'recta' ? 0 : 26), h.z);
+        var v = cual === 'pipa' ? casaP.localToWorld(new THREE.Vector3(0, cumP + 0.9, 0)) : cual === 'ablugo' ? casaA.localToWorld(new THREE.Vector3(0, A2 + 2.0, 0)) : new THREE.Vector3(h.x, h.y + (h.tipo === 'recta' ? 0 : 26), h.z);
         return { el: s, h: h, v: v, visto: false, cual: cual };
       });
       function tapado(a, b) {
@@ -1233,7 +1234,7 @@
           if (ok) ok = r.cual === 'pipa' ? (p < m.tramos.sale + 0.04 || tramo === 'final') : r.cual === 'ablugo' ? (km > m.kmFinal - 3 || tramo !== 'ruta' && p > 0.5) : t === 'recta' ? p > 0.965 : (tramo === 'ruta' && r.h.km > km - 0.5 && r.h.km < km + 3.4);
           if (ok) {
             v3.copy(r.v).project(cam);
-            ok = v3.z < 1 && Math.abs(v3.x) < 0.92 && v3.y > -0.55 && v3.y < 0.82;
+            ok = v3.z < 1 && Math.abs(v3.x) < 0.92 && v3.y > -0.55 && v3.y < (r.cual ? 0.9 : 0.82);
             if (ok && !r.cual) ok = !tapado(cam.position, r.v);
           }
           if (ok) { n++; r.el.style.transform = 'translate3d(' + ((v3.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - v3.y) / 2 * h).toFixed(1) + 'px,0)'; }
