@@ -1,0 +1,385 @@
+[
+ {
+  "nombre": "fachada-pipa",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.72,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "fotos_pagina_web__fotos_pagina_web__Aptos._Casa_Pipa_Pola__Exterior(1).jpg"
+ },
+ {
+  "nombre": "fachada-ablugo",
+  "ancho": 800,
+  "alto": 600,
+  "anchos": [
+   480,
+   800
+  ],
+  "nitidez": 0.561,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__exterior_[800x600].jpg"
+ },
+ {
+  "nombre": "pipa-pueblo",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.699,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Exterior(2).jpg"
+ },
+ {
+  "nombre": "pipa-plazoleta",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.721,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Exterior(3).jpg"
+ },
+ {
+  "nombre": "pipa-jardin",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.986,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__pipasomiedo1.png"
+ },
+ {
+  "nombre": "pajar-salon",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.616,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._El_Pajar(1).jpg"
+ },
+ {
+  "nombre": "pajar-cocina",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.701,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._El_Pajar(2).jpg"
+ },
+ {
+  "nombre": "pajar-dormitorio",
+  "ancho": 576,
+  "alto": 768,
+  "anchos": [
+   480,
+   576
+  ],
+  "nitidez": 0.613,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._El_Pajar(3).jpg"
+ },
+ {
+  "nombre": "pajar-dos-camas",
+  "ancho": 576,
+  "alto": 768,
+  "anchos": [
+   480,
+   576
+  ],
+  "nitidez": 0.626,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__El_Pajar_4.jpg"
+ },
+ {
+  "nombre": "corte-cocina",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.655,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._La_Corte(1).jpg"
+ },
+ {
+  "nombre": "corte-salon",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.614,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._La_Corte(2).jpg"
+ },
+ {
+  "nombre": "corte-dormitorio",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.544,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._La_Corte(3).jpg"
+ },
+ {
+  "nombre": "corte-dormitorio-2",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.649,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Apto._La_Corte(4).jpg"
+ },
+ {
+  "nombre": "ablugo1-salon",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.604,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020594(1)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo1-cocina",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.665,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020599(2)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo1-dormitorio",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.56,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020603(3)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-salon",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.676,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020618(4)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-cocina",
+  "ancho": 768,
+  "alto": 1024,
+  "anchos": [
+   480,
+   768
+  ],
+  "nitidez": 0.682,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020630(5)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-dormitorio",
+  "ancho": 768,
+  "alto": 1024,
+  "anchos": [
+   480,
+   768
+  ],
+  "nitidez": 0.693,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020638(6)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-dos-camas",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.833,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020655(7)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-galeria",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.689,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020661(8)_[1024x768].JPG"
+ },
+ {
+  "nombre": "ablugo2-vistas",
+  "ancho": 768,
+  "alto": 1024,
+  "anchos": [
+   480,
+   768
+  ],
+  "nitidez": 0.657,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1020663(9)_[1024x768].JPG"
+ },
+ {
+  "nombre": "somiedo-cascada",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.723,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Cores_Invierno_2009_014.jpg"
+ },
+ {
+  "nombre": "somiedo-teitos",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.694,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Cores_Invierno_2009_015.jpg"
+ },
+ {
+  "nombre": "somiedo-valle-niebla",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.695,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Cores_Invierno_2009_046.jpg"
+ },
+ {
+  "nombre": "cores-nieve",
+  "ancho": 753,
+  "alto": 587,
+  "anchos": [
+   480,
+   753
+  ],
+  "nitidez": 0.759,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Cores_Invierno_2009_0702.jpg"
+ },
+ {
+  "nombre": "cores-nieve-valle",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.735,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__Cores_Invierno_2009_081.jpg"
+ },
+ {
+  "nombre": "somiedo-verano",
+  "ancho": 1024,
+  "alto": 768,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 0.738,
+  "origen": "Pipa Somiedo (su web)",
+  "fuente": "upload__P1000595.JPG"
+ },
+ {
+  "nombre": "lago-del-valle",
+  "ancho": 1024,
+  "alto": 682,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 1.238,
+  "origen": "Wikimedia Commons",
+  "fuente": "https://commons.wikimedia.org/wiki/File:DSC01874_Lago_del_Valle,_Parque_natural_de_Somiedo_(Asturias).jpg"
+ },
+ {
+  "nombre": "lago-de-la-cueva",
+  "ancho": 1024,
+  "alto": 682,
+  "anchos": [
+   480,
+   800,
+   1024
+  ],
+  "nitidez": 1.393,
+  "origen": "Wikimedia Commons",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lago_de_la_Cueva_(Lagos_de_Saliencia).JPG"
+ }
+]

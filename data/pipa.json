@@ -1,0 +1,119 @@
+{
+  "_fuente": "ref/DATOS-PIPA.md (2026-11-26). Lo que no está ahí va «por confirmar» y a PENDIENTES.md. Nada inventado.",
+  "nombre": "Pipa Somiedo",
+  "web": "https://www.pipasomiedo.es/",
+  "titular": {
+    "nombre": "Pilar (apellidos por confirmar)",
+    "nif": "por confirmar",
+    "domicilio": "por confirmar"
+  },
+  "contacto": {
+    "correo": "pilar@pipasomiedo.es",
+    "fijo": { "texto": "985 763 948", "tel": "+34985763948" },
+    "movil": { "texto": "665 308 937", "tel": "+34665308937" },
+    "whatsapp": "por confirmar"
+  },
+  "abierto": "Abierto todo el año (Turismo Asturias)",
+  "casas": {
+    "pipa": {
+      "nombre": "Casa Pipa",
+      "pueblo": "Pola de Somiedo",
+      "calle": "Camino El Gacho s/n",
+      "cp": "33840",
+      "registro": "AR0267",
+      "mascotas": "Se admiten animales de compañía",
+      "mascotasSi": true,
+      "texto": "En la parte alta de Pola de Somiedo, un poco elevada sobre el resto de las casas: a un paso de todo el pueblo y tranquila.",
+      "rasgos": [
+        { "icono": "pueblo", "nombre": "El pueblo, a un paso", "detalle": "Centro de Recepción del Parque y Ecomuseo en Pola; tiendas y bares en el mismo pueblo." },
+        { "icono": "vista", "nombre": "Elevada y tranquila", "detalle": "En la parte alta del pueblo, con vistas." },
+        { "icono": "jardin", "nombre": "Jardín y plazoleta", "detalle": "Pequeña zona ajardinada con vistas y una amplia plazoleta privada con aparcamiento." },
+        { "icono": "mascota", "nombre": "Con tu perro", "detalle": "Se admiten animales de compañía." }
+      ]
+    },
+    "ablugo": {
+      "nombre": "Al Ablugo",
+      "pueblo": "Corés",
+      "calle": "Camino de la Prida s/n",
+      "cp": "33842",
+      "registro": "por confirmar",
+      "mascotas": "Mascotas: por confirmar",
+      "mascotasSi": null,
+      "texto": "Corés es un pueblo tranquilo y fundamentalmente ganadero: naturaleza, silencio y la vida del pueblo alrededor.",
+      "rasgos": [
+        { "icono": "vaca", "nombre": "Aldea ganadera", "detalle": "Un pueblo tranquilo, de vacas y prados." },
+        { "icono": "silencio", "nombre": "Silencio", "detalle": "Lejos de la carretera general, ideal para escapar del estrés." },
+        { "icono": "ventana", "nombre": "La galería", "detalle": "El apartamento de arriba tiene una galería con vistas." },
+        { "icono": "horreo", "nombre": "El hórreo al lado", "detalle": "Junto a la casa, como se ve en la foto." }
+      ]
+    }
+  },
+  "apartamentos": [
+    {
+      "id": "pajar", "casa": "pipa", "planta": "alta", "nombre": "El Pajar", "nombreLargo": "El Pajar",
+      "plazas": 4, "dormitorios": 2, "camas": "1 de matrimonio y 2 individuales", "camasN": 3, "precio": 130,
+      "texto": "Dos dormitorios, uno de matrimonio y otro con dos camas; salón-cocina y baño. Se sube por la escalera de piedra de fuera.",
+      "galeria": [
+        { "estancia": "Salón", "fotos": [["pajar-salon", "El salón de El Pajar: sofá de madera con cojines, mesa redonda y ventana de madera en el muro de piedra"]] },
+        { "estancia": "Cocina", "fotos": [["pajar-cocina", "La cocina de El Pajar, con barra de madera, nevera y ventana sobre el fregadero"]] },
+        { "estancia": "Dormitorios", "fotos": [["pajar-dormitorio", "Dormitorio de matrimonio de El Pajar, de paredes amarillas y cabecero de forja"], ["pajar-dos-camas", "Dormitorio de dos camas de El Pajar, con techo de madera y muro de piedra"]] }
+      ]
+    },
+    {
+      "id": "corte", "casa": "pipa", "planta": "baja", "nombre": "La Corte", "nombreLargo": "La Corte",
+      "plazas": 2, "dormitorios": 1, "camas": "1 de matrimonio", "camasN": 1, "precio": 90,
+      "texto": "Dormitorio de matrimonio amplio con vestidor, salón-cocina y baño, en la planta baja.",
+      "galeria": [
+        { "estancia": "Salón-cocina", "fotos": [["corte-salon", "El salón-cocina de La Corte: sofá de rayas de colores, mesa de madera y muro de piedra"], ["corte-cocina", "La cocina de La Corte, con banco de madera y mesa junto a la ventana"]] },
+        { "estancia": "Dormitorio", "fotos": [["corte-dormitorio", "El dormitorio de matrimonio de La Corte, con muro de piedra y lámparas de mesilla"], ["corte-dormitorio-2", "El dormitorio de La Corte desde la puerta, con la pared azul"]] }
+      ]
+    },
+    {
+      "id": "ablugo-arriba", "casa": "ablugo", "planta": "alta", "nombre": "Apartamento 2", "nombreLargo": "Al Ablugo, apartamento 2",
+      "plazas": 4, "dormitorios": 2, "camas": "por confirmar (dos dormitorios dobles)", "camasN": null, "precio": 130,
+      "texto": "Dos dormitorios dobles, baño y salón-cocina con una galería desde la que se ven los prados y el valle.",
+      "galeria": [
+        { "estancia": "Salón y galería", "fotos": [["ablugo2-salon", "El salón de Al Ablugo arriba, con sofá blanco, techo de madera y la galería acristalada"], ["ablugo2-galeria", "La vista desde la galería: prados, tejados del pueblo y montañas"], ["ablugo2-vistas", "Una ventana abierta del apartamento, con barandilla y el valle al fondo"]] },
+        { "estancia": "Cocina", "fotos": [["ablugo2-cocina", "La cocina de Al Ablugo arriba, con techo de madera abuhardillado"]] },
+        { "estancia": "Dormitorios", "fotos": [["ablugo2-dormitorio", "Un dormitorio de Al Ablugo arriba, con cabecero de madera y techo inclinado"], ["ablugo2-dos-camas", "Dormitorio de dos camas de Al Ablugo arriba, de paredes azules"]] }
+      ]
+    },
+    {
+      "id": "ablugo-abajo", "casa": "ablugo", "planta": "baja", "nombre": "Apartamento 1", "nombreLargo": "Al Ablugo, apartamento 1",
+      "plazas": 2, "dormitorios": 1, "camas": "1 de matrimonio", "camasN": 1, "precio": 90,
+      "texto": "Dormitorio de matrimonio con vestidor, baño y salón-cocina, en la planta baja de piedra.",
+      "galeria": [
+        { "estancia": "Salón-cocina", "fotos": [["ablugo1-salon", "El salón-cocina de Al Ablugo abajo, de paredes naranjas, con sofá verde y mesa"], ["ablugo1-cocina", "La cocina de Al Ablugo abajo, con aparador blanco y viga de madera"]] },
+        { "estancia": "Dormitorio", "fotos": [["ablugo1-dormitorio", "El dormitorio de Al Ablugo abajo, con cama de matrimonio, muro de piedra y pared verde"]] }
+      ]
+    }
+  ],
+  "servicios": [
+    { "icono": "coche", "nombre": "Aparcamiento", "detalle": "En Casa Pipa, plazoleta privada. En Al Ablugo, por confirmar." },
+    { "icono": "cocina", "nombre": "Cocina", "detalle": "Salón-cocina en los cuatro." },
+    { "icono": "jardin", "nombre": "Jardín", "detalle": "Zona ajardinada con vistas en Casa Pipa." },
+    { "icono": "tele", "nombre": "Televisión", "detalle": "Salón con TV y TV en la habitación (ficha de Casa Pipa)." },
+    { "icono": "calefaccion", "nombre": "Calefacción", "detalle": "Ficha de Casa Pipa." },
+    { "icono": "wifi", "nombre": "Wifi", "detalle": "Ficha de Casa Pipa." },
+    { "icono": "cuna", "nombre": "Cuna", "detalle": "Gratis." },
+    { "icono": "lavadora", "nombre": "Lavandería", "detalle": "Gratis en estancias de más de 5 noches." }
+  ],
+  "condiciones": {
+    "minimo": 2,
+    "cuna": "Cuna gratis",
+    "supletoria": 15,
+    "lavanderia": "Lavandería gratis en estancias de más de 5 noches",
+    "iva": "Precios con IVA incluido",
+    "entrada": "por confirmar",
+    "salida": "por confirmar",
+    "cancelacion": "por confirmar",
+    "sabanas": "por confirmar"
+  },
+  "libro": [
+    { "firma": "Amador", "fecha": "25/08/2018", "titulo": "Muy bien", "texto": "Alojamiento y trato de cinco estrellas, para repetir." },
+    { "firma": "Eva Ibós", "fecha": "25/08/2018", "titulo": "Excelente", "texto": "Entorno idílico, trato familiar y alojamiento muy acogedor. Me encanta, no tardaré mucho en repetir." },
+    { "firma": "usuario003173", "fecha": "11/04/2018", "titulo": "Encantadas", "texto": "Agradable estancia en la casa, tanto por el confort y la comodidad del establecimiento, como por su situación y el entorno en general. Ninguna pega." },
+    { "firma": "usuario00165", "fecha": "12/01/2017", "titulo": "Maravillosa", "texto": "" },
+    { "firma": "Miguel", "fecha": "16/10/2012", "titulo": "Justo lo que buscábamos", "texto": "Un lugar tranquilo, bien situado, confortable, limpio, con vistas y con un trato muy amable de su propietaria, Pilar. […] A un paso de todo el pueblo y tranquila por estar un poco elevada sobre el resto de las casas.", "contexto": "El Pajar, puente del Pilar" }
+  ]
+}

@@ -1,0 +1,52 @@
+<!-- ============ pie: lo que la portada abrió, el pie lo cierra. Las mismas dos fachadas (<use> del dibujo de la portada),
+     ya de noche y con las cuatro plantas encendidas: arriba cuatro, abajo dos, todo ocupado. ============ -->
+<footer class="pie" id="pie">
+  <div class="env">
+    <div class="pie__noche" aria-hidden="true">
+<!--pie-casas-->
+    </div>
+    <p class="pie__lema"><span>Arriba, cuatro.</span> <span>Abajo, dos.</span></p>
+    <div class="pie__cols">
+      <div>
+        <h2 class="pie__h">Casa Pipa</h2>
+        <p><!--pie-pipa--></p>
+      </div>
+      <div>
+        <h2 class="pie__h">Al Ablugo</h2>
+        <p><!--pie-ablugo--></p>
+      </div>
+      <div>
+        <h2 class="pie__h">Reservas</h2>
+        <p><!--pie-contacto--></p>
+      </div>
+      <div>
+        <h2 class="pie__h">En esta página</h2>
+        <p><a href="#apartamentos">Los cuatro apartamentos</a><br><a href="#por-dentro">Por dentro</a><br><a href="#lugar">De Pola a Corés</a><br><a href="#somiedo">Somiedo, lo práctico</a></p>
+      </div>
+    </div>
+<!--creditos-->
+    <div class="pie__legal">
+      <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="accesibilidad.html">Accesibilidad</a><button type="button" id="abrir-cookies">Preferencias de cookies</button></nav>
+      <p><!--pie-titular--></p>
+    </div>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Sin cookies de análisis ni de publicidad: solo se guarda que has visto este aviso. Los mapas son de Google y solo se cargan si los pides. <a href="cookies.html">Más información</a></p>
+  <div class="cookies__acc">
+    <button class="btn btn--marca" type="button" id="ck-si">Entendido</button>
+    <button class="btn btn--linea" type="button" id="ck-no">Solo lo necesario</button>
+  </div>
+</div>
+
+<!-- el foco del teclado: un hueco de la fachada (marco fino con su dintel encima), lo coloca main.js -->
+<svg class="foco-hueco" id="foco-hueco" aria-hidden="true" focusable="false"><path class="foco-hueco__marco"/><path class="foco-hueco__dintel"/></svg>
+
+<!-- MANDO DE MAQUETA (no viaja al cliente): solo con ?revision -->
+<div class="mando" id="mando" role="group" aria-label="Dos versiones de la misma web" hidden>
+  <span class="mando__eti">Versión</span>
+  <button type="button" data-densidad="plantas" aria-pressed="true">Plantas</button>
+  <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+</div>
+<!-- fin del MANDO DE MAQUETA -->

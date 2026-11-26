@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba del módulo lugar · Pipa Somiedo</title>
+<!-- Página de prueba del agente Lugar (no es parte de la web). Solo los módulos de Lugar, con las variables comunes de
+     css/base.css (de Web, solo se leen). Servir la carpeta de la web en el 8994 y abrir
+     http://localhost:8994/scripts/lugar-prueba.html  (añadir ?fps, ?hora=21:30, ?fecha=2026-06-21, ?ligera, ?sin-webgl). -->
+<link rel="stylesheet" href="../css/fuentes.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/lugar.css">
+<link rel="stylesheet" href="../css/alrededor.css">
+<style>
+  .relleno { height: 110vh; display: grid; place-items: center; color: var(--texto-suave); }
+  section { padding-top: 72px; }
+  section > h2, section > p { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--gutter); }
+  section > p { margin-bottom: 28px; color: var(--texto-suave); }
+  #alrededor > div { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--gutter) 80px; }
+</style>
+<script src="../js/ahora.js" defer></script>
+<script src="../js/lugar.js" defer></script>
+<script src="../js/alrededor.js" defer></script>
+</head>
+<body>
+  <div class="relleno">(arriba: los apartamentos)</div>
+  <section id="lugar">
+    <h2 class="sec-tit">De Pola a Corés</h2>
+    <p>Texto de entrada de la sección (lo escribe Web).</p>
+    <div data-modulo="lugar"><div class="respaldo"><p>Respaldo de Web (sin JS): de Casa Pipa a Al Ablugo, 22,4 km.</p></div></div>
+  </section>
+  <section id="alrededor">
+    <h2 class="sec-tit">A cuánto queda</h2>
+    <p>Texto de entrada (lo escribe Web).</p>
+    <div data-modulo="alrededor"><!--RESPALDO--><p class="respaldo">Respaldo de Web: la tabla.</p></div>
+  </section>
+  <div class="relleno" id="despues">(abajo: Somiedo, lo práctico)</div>
+  <script>
+    addEventListener('DOMContentLoaded', function () {
+      var movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var q = new URLSearchParams(location.search);
+      if (!q.has('solo-alrededor')) window.__lugar = window.Pipa.lugar.montar(document.querySelector('[data-modulo="lugar"]'), { movimiento: movimiento, densidad: 'cargada' });
+      if (!q.has('solo-lugar')) window.__alr = window.Pipa.alrededor.montar(document.querySelector('[data-modulo="alrededor"]'), { movimiento: movimiento, densidad: 'cargada' });
+    });
+  </script>
+</body>
+</html>

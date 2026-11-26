@@ -1,0 +1,11 @@
+node_modules/
+*.log
+ref/raw/commons-cache/
+.DS_Store
+Thumbs.db
+*.tmp
+# Privado: no va al repo (descargas, fichas de portales, notas internas)
+ref/
+pruebas/
+ENCARGO.md
+PENDIENTES.md

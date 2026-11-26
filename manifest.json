@@ -1,0 +1,14 @@
+{
+  "name": "Pipa Somiedo · Casa Pipa y Al Ablugo",
+  "short_name": "Pipa Somiedo",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0F0D0F",
+  "theme_color": "#0F0D0F",
+  "icons": [
+    { "src": "marca/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "marca/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "marca/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

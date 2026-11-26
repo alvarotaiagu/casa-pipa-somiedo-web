@@ -1,0 +1,26 @@
+[
+ {
+  "nombre": "lago-del-valle",
+  "titulo": "DSC01874 Lago del Valle, Parque natural de Somiedo (Asturias).jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:DSC01874_Lago_del_Valle,_Parque_natural_de_Somiedo_(Asturias).jpg",
+  "miniatura": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/DSC01874_Lago_del_Valle%2C_Parque_natural_de_Somiedo_%28Asturias%29.jpg/1280px-DSC01874_Lago_del_Valle%2C_Parque_natural_de_Somiedo_%28Asturias%29.jpg",
+  "autor": "Tanja Freibott",
+  "licencia": "CC BY-SA 4.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "pie": "El lago del Valle",
+  "alt": "El lago del Valle, quieto, con las peñas calizas y restos de nieve alrededor",
+  "comprobado": "API de Commons, 2026-11-26: autora Tanja Freibott, CC BY-SA 4.0, categoría «Lago del Valle», 14-04-2019 (Wiki Loves Earth)."
+ },
+ {
+  "nombre": "lago-de-la-cueva",
+  "titulo": "Lago de la Cueva (Lagos de Saliencia).JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Lago_de_la_Cueva_(Lagos_de_Saliencia).JPG",
+  "miniatura": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Lago_de_la_Cueva_%28Lagos_de_Saliencia%29.JPG/1280px-Lago_de_la_Cueva_%28Lagos_de_Saliencia%29.JPG",
+  "autor": "Saliencia2013",
+  "licencia": "CC BY-SA 3.0",
+  "licenciaUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "pie": "El lago de la Cueva, el primero de los de Saliencia",
+  "alt": "El lago de la Cueva, de agua verde azulada, al pie de las peñas, con el camino que baja de La Farrapona",
+  "comprobado": "API de Commons, 2026-11-26: autor Saliencia2013, CC BY-SA 3.0, categorías «Lagos de Saliencia» y «Somiedo Natural Park», 31-08-2013."
+ }
+]

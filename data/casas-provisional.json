@@ -1,0 +1,14 @@
+{
+  "_nota": "PROVISIONAL de la Web, con el esquema del contrato (ENCARGO.md). Manda data/lugar-casas.json (agente Lugar) en cuanto exista: construir.mjs lo coge solo. Casa Pipa: GPS de Turismo Asturias. Al Ablugo: el nodo del pueblo de Corés en OSM (1025049128), no la casa. Km y minutos: primera medida de OSRM de DATOS (desde el nodo del pueblo). Cotas y ruta: sin medir (ruta de dos puntos).",
+  "provisional": true,
+  "casas": {
+    "pipa": { "nombre": "Casa Pipa", "lat": 43.0943172, "lon": -6.258363, "cota": null, "catastro": null },
+    "ablugo": { "nombre": "Al Ablugo", "lat": 43.1090381, "lon": -6.3199866, "cota": null, "catastro": null }
+  },
+  "entreCasas": {
+    "km": 22.1,
+    "minutos": 28,
+    "ruta": [[-6.258363, 43.0943172, null, 0], [-6.3199866, 43.1090381, null, 22.1]],
+    "hitos": []
+  }
+}

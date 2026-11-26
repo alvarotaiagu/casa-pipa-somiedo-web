@@ -1,0 +1,88 @@
+/* Pipa Somiedo · base: variables comunes (contrato con Lugar: Lugar solo LEE estas), reset, letras, botones y foco.
+   Un solo tema, oscuro: es el negro de su rótulo. El oro de Casa Pipa es la marca; el granate de Al Ablugo, el acento de
+   esa casa. Contraste comprobado con scripts/paleta.mjs (WCAG 2 y APCA). Ningún texto se apaga con opacidad. */
+:root {
+  --fondo: #0F0D0F;            /* el negro del rótulo de Casa Pipa (#100C0F medido), un punto más neutro */
+  --fondo-2: #141214;          /* tramo alterno */
+  --superficie: #1B181A;       /* cajas */
+  --superficie-2: #252124;
+  --texto: #F2EEE6;
+  --texto-suave: #BDB6AA;      /* secundario: 9,3:1 sobre el fondo */
+  --texto-tenue: #A8A196;      /* pies y notas: 7,4:1 */
+  --marca: #C7BA95;            /* el oro del rótulo, medido en img__cabecera.jpg */
+  --marca-texto: #D6CAA5;      /* oro como texto pequeño */
+  --marca-tenue: #3B3629;      /* oro apagado para dibujos de fondo (no es texto) */
+  --acento: #8A4145;           /* el granate de Al Ablugo (rótulo y fachada) */
+  --acento-texto: #EAAFB1;     /* granate como texto sobre el negro */
+  --acento-fondo: #2A1719;     /* granate muy oscuro para cajas de Al Ablugo */
+  --amarillo: #EDEA8A;         /* las letras del rótulo de Al Ablugo */
+  --luz: #F6B85A;              /* la luz cálida de las ventanas */
+  --linea: #3A3530;            /* filetes y bordes (no texto) */
+  --linea-fuerte: #5C554B;
+  --sobre-marca: #141012;      /* texto sobre botón de oro */
+  --sobre-acento: #FFFFFF;     /* texto sobre botón granate */
+  --letra-titular: "Cinzel", "Cinzel reserva", "Times New Roman", serif;
+  --letra-texto: "Hanken Grotesk", "Hanken reserva", Arial, sans-serif;
+  --letra-cifras: "Archivo Narrow", "Archivo reserva", "Arial Narrow", Arial, sans-serif;
+  --cabecera: 68px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ancho: 1320px;
+  --radio: 2px;
+  --sale: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+}
+@media (max-width: 899px) { :root { --cabecera: 58px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: calc(var(--cabecera) + 8px); }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1.0625rem/1.6 var(--letra-texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--marca-texto); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { color: var(--texto); }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.env { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--gutter); }
+.cifra { font-family: var(--letra-cifras); font-variant-numeric: tabular-nums lining-nums; letter-spacing: .01em; }
+
+/* titulares: las romanas del rótulo (Cinzel), finas y espaciadas */
+.sec-tit { font: 400 clamp(1.9rem, 4.2vw, 3.3rem)/1.08 var(--letra-titular); letter-spacing: .01em; color: var(--texto); text-wrap: balance; }
+.sec-sub { margin-top: .9rem; max-width: 60ch; color: var(--texto-suave); font-size: 1.08rem; text-wrap: pretty; }
+.sub-tit { font: 500 1.35rem/1.2 var(--letra-titular); letter-spacing: .02em; }
+.fino { margin-top: 1rem; font-size: .9rem; color: var(--texto-tenue); max-width: 75ch; }
+.por-confirmar { color: var(--marca-texto); font-style: italic; }
+
+/* botones: rectos (piedra labrada), radio 2 px en toda la web */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; padding: .7em 1.3em; border-radius: var(--radio); border: 1px solid transparent; font: 600 .98rem/1.1 var(--letra-texto); letter-spacing: .01em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .15s; }
+.btn:active { transform: translateY(1px); }
+.btn--marca { background: var(--marca); color: var(--sobre-marca); }
+.btn--marca:hover { background: #D8CCA8; color: var(--sobre-marca); }
+.btn--acento { background: var(--acento); color: var(--sobre-acento); }
+.btn--acento:hover { background: #9C4A4F; color: var(--sobre-acento); }
+.btn--linea { background: transparent; color: var(--texto); border-color: var(--linea-fuerte); }
+.btn--linea:hover { border-color: var(--marca); color: var(--texto); }
+.btn .ico { flex: none; }
+.ico { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
+.ico use { fill: currentColor; }
+.enlace { display: inline-flex; align-items: center; gap: .35em; font-weight: 600; }
+
+.saltar { position: fixed; left: 12px; top: -60px; z-index: 100; padding: .6rem 1rem; background: var(--marca); color: var(--sobre-marca); font-weight: 600; border-radius: var(--radio); }
+.saltar:focus { top: 12px; }
+
+/* el foco: un hueco de la fachada (marco fino y su dintel encima, que sobresale), dibujado por main.js.
+   Sin JS o si no se puede dibujar, el anillo del navegador en oro y con esquinas de 2 px. */
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; border-radius: var(--radio); }
+html.foco-propio :focus-visible { outline: 2px solid transparent; }
+.foco-hueco { position: absolute; z-index: 90; pointer-events: none; overflow: visible; color: var(--marca); opacity: 0; transition: opacity .12s; }
+.foco-hueco.es-fijo { position: fixed; }
+.foco-hueco.es-visible { opacity: 1; }
+.foco-hueco path { fill: none; stroke: currentColor; stroke-linecap: square; }
+.foco-hueco__marco { stroke-width: 1.6; }
+.foco-hueco__dintel { stroke-width: 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
