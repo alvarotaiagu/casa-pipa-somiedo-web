@@ -372,6 +372,8 @@
         '</div>' +
       '</div>' +
       '<div class="lugar__planob">' +
+        // el botón del 3D va ARRIBA: al final, bajo el plano, el perfil y la lista, en el móvil nadie lo encontraba
+        '<p class="lugar__acciones lugar__acciones--arriba"><button type="button" class="lugar__btn" data-l="a3d" hidden>Ver el vuelo en 3D de Pola a Corés</button></p>' +
         '<div class="lugar__cifras" data-l="cifras"></div>' +
         '<div class="lugar__dos">' +
           '<figure class="lugar__plano"><div class="lugar__plano-marco" data-l="plano"></div><figcaption data-l="planoPie"></figcaption></figure>' +
@@ -389,7 +391,6 @@
           '</div>' +
         '</div>' +
         '<p class="lugar__cielo" data-l="cielo2d"></p>' +
-        '<p class="lugar__acciones"><button type="button" class="lugar__btn" data-l="a3d" hidden>Ver el vuelo en 3D</button></p>' +
       '</div>' +
       '<p class="lugar__fuente">Relieve MDT05 y MDT25 y ortofoto PNOA © Instituto Geográfico Nacional (CC BY 4.0), a escala real y sin exagerar. Carretera, pueblos y ríos © colaboradores de OpenStreetMap (ODbL); kilómetros y minutos calculados con OSRM (tiempos orientativos, sin tráfico). Plantas de las casas © Dirección General del Catastro; alturas, huecos y colores, a ojo de sus fotos. El sol se calcula en tu navegador para Somiedo.</p>';
     var $ = function (k, raiz) { return (raiz || el).querySelector('[data-l="' + k + '"]'); };
@@ -505,16 +506,18 @@
       var lx = function (lon) { return (lon - meta.lon) * kx - pl.x0; }, lz = function (lat) { return (meta.lat - lat) * kz - pl.z0; };
       var R = camin.ruta, d = R.map(function (p, i) { return (i ? 'L' : 'M') + lx(p[0]).toFixed(0) + ' ' + lz(p[1]).toFixed(0); }).join('');
       var img = BASE + (movil ? pl.archivos.baja : pl.archivos.alta) + VER;
-      var casaM = function (c, cls, der) { var x = lx(c.lon), z = lz(c.lat); return '<g class="lugar__plano-casa ' + cls + '"><rect x="' + (x - 70).toFixed(0) + '" y="' + (z - 70).toFixed(0) + '" width="140" height="140" rx="10"/><text x="' + (x + (der ? 190 : -190)).toFixed(0) + '" y="' + (z + 60).toFixed(0) + '"' + (der ? '' : ' text-anchor="end"') + '>' + esc(c.nombre) + '<tspan x="' + (x + (der ? 190 : -190)).toFixed(0) + '" dy="300">' + esc(c.lugar) + ' · ' + c.cota + ' m</tspan></text></g>'; };
+      // el rótulo de cada casa va hacia DENTRO del plano: Casa Pipa está pegada al borde derecho y Al Ablugo al izquierdo,
+      // y hacia fuera el nombre se cortaba (visto en el móvil)
+      var casaM = function (c, cls) { var x = lx(c.lon), z = lz(c.lat), der = x < PW / 2; return '<g class="lugar__plano-casa ' + cls + '"><rect x="' + (x - 70).toFixed(0) + '" y="' + (z - 70).toFixed(0) + '" width="140" height="140" rx="10"/><text x="' + (x + (der ? 190 : -190)).toFixed(0) + '" y="' + (z + 60).toFixed(0) + '"' + (der ? '' : ' text-anchor="end"') + '>' + esc(c.nombre) + '<tspan x="' + (x + (der ? 190 : -190)).toFixed(0) + '" dy="300">' + esc(c.lugar) + ' · ' + c.cota + ' m</tspan></text></g>'; };
       $('plano').innerHTML = '<svg viewBox="0 0 ' + PW.toFixed(0) + ' ' + PH.toFixed(0) + '" role="img" aria-label="Plano del recorrido sobre la ortofoto del IGN, con el norte arriba: de Casa Pipa, en Pola (abajo a la derecha), baja hacia el norte hasta Aguasmestas y vuelve al sur por el valle del Pigüeña hasta Al Ablugo, en Corés (a la izquierda)">' +
         '<image href="' + img + '" x="0" y="0" width="' + PW.toFixed(0) + '" height="' + PH.toFixed(0) + '" preserveAspectRatio="none"/>' +
         '<line class="lugar__plano-recta" x1="' + lx(camin.pipa.lon).toFixed(0) + '" y1="' + lz(camin.pipa.lat).toFixed(0) + '" x2="' + lx(camin.ablugo.lon).toFixed(0) + '" y2="' + lz(camin.ablugo.lat).toFixed(0) + '"/>' +
         '<path class="lugar__plano-sombra" d="' + d + '"/><path class="lugar__plano-linea" d="' + d + '"/><path class="lugar__plano-hecho" data-l="phecho" d="' + d + '"/>' +
         camin.hitos.map(function (h) { if (h.tipo === 'casa') return ''; var x = lx(h.lon), z = lz(h.lat); return '<g class="lugar__plano-hito es-' + h.tipo + '"><circle cx="' + x.toFixed(0) + '" cy="' + z.toFixed(0) + '" r="55"/>' + (h.tipo === 'pueblo' ? '<text x="' + (x + 120).toFixed(0) + '" y="' + (z + 70).toFixed(0) + '">' + esc(h.nombre) + '</text>' : '') + '</g>'; }).join('') +
-        casaM(camin.pipa, 'es-pipa', true) + casaM(camin.ablugo, 'es-ablugo', false) +
+        casaM(camin.pipa, 'es-pipa') + casaM(camin.ablugo, 'es-ablugo') +
         '<circle class="lugar__plano-cursor" data-l="pcur" r="95" cx="0" cy="0"/>' +
         '<g class="lugar__plano-norte" transform="translate(' + (PW - 420).toFixed(0) + ' 520)"><path d="M0 -330 L110 60 L0 0 L-110 60 Z"/><text y="-400" text-anchor="middle">N</text></g>' +
-        '<g class="lugar__plano-escala" transform="translate(' + (PW - 2400).toFixed(0) + ' ' + (PH - 360).toFixed(0) + ')"><path d="M0 0 H2000 M0 -90 V90 M1000 -60 V60 M2000 -90 V90"/><text x="1000" y="-150" text-anchor="middle">2 km</text></g>' +
+        '<g class="lugar__plano-escala" transform="translate(500 ' + (PH - 360).toFixed(0) + ')"><path d="M0 0 H2000 M0 -90 V90 M1000 -60 V60 M2000 -90 V90"/><text x="1000" y="-150" text-anchor="middle">2 km</text></g>' +
         '</svg>';
       $('planoPie').textContent = 'La carretera real (OSRM sobre OpenStreetMap) sobre la ortofoto PNOA y el relieve del MDT05 del IGN, con el norte arriba. La línea fina es el vuelo de pájaro: ' + coma(camin.lineaRecta) + ' km de monte entre las dos casas.';
       var pcur = $('pcur'), phecho = $('phecho');
